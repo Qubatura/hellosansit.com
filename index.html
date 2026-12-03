@@ -460,7 +460,7 @@
     <a href="#about" class="navlink" data-i18n="navAbout">About</a>
     <span id="musicBtn" title="Music on/off">♪</span>
     <span><span class="lang on" data-lang="en">EN</span>&nbsp;|&nbsp;<span class="lang" data-lang="pl">PL</span></span>
-    <a class="cta-mini" href="https://www.amazon.pl/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
+    <a class="cta-mini" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
   </div>
 </header>
 
@@ -477,7 +477,7 @@
     <p data-i18n="heroP">A little visitor from far away who is just learning what emotions are — exactly like your child.</p>
     <div class="cta-col">
       <div class="cta-row">
-        <a class="cta" href="https://www.amazon.pl/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
+        <a class="cta" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
         <a class="cta-ghost" href="#about" data-i18n="ctaGhost">Meet Sansit&nbsp;↓</a>
       </div>
       <span id="songBtn" class="song-pill" role="button" tabindex="0" aria-label="Sansit Song">
@@ -515,7 +515,7 @@
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4a2 2 0 1 1 4 0V6h3.6v3.6H18a2 2 0 1 1 0 4h-.4V17H14v-.4a2 2 0 1 0-4 0v.4H6.4v-3.4H6a2 2 0 1 1 0-4h.4V6H10v-.6z"/></svg></span><span data-i18n="bkF2"></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M8.8 14.4c.9.9 2 1.3 3.2 1.3s2.3-.4 3.2-1.3"/></svg></span><span data-i18n="bkF3"></span></li>
       </ul>
-      <a class="book-cta" href="https://www.amazon.pl/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
+      <a class="book-cta" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
     </div>
   </div>
 </section>
@@ -967,9 +967,12 @@ function svSaveEmail(email) {
   svEmailSent = true; svRender();
 }
 
+// Sklep wg języka: EN -> Amazon.com, PL -> Amazon.pl
+const AMAZON = { en: 'https://www.amazon.com/dp/B0H8Z8WJ65', pl: 'https://www.amazon.pl/dp/B0H8Z8WJ65' };
 function setLang(l) {
   lang = l;
   document.documentElement.lang = l;
+  document.querySelectorAll('a[href*="amazon."]').forEach(a => { a.href = AMAZON[l]; });
   // przekaż język do gry (osobna strona /gra/): localStorage + ?lang w linku-kulce
   try { localStorage.setItem('sansit_lang', l); } catch(e) {}
   const gd = document.querySelector('.game-door');
