@@ -35,6 +35,13 @@
     align-items:center; justify-content:center; text-align:center; gap:8px; padding:32px;
     background:radial-gradient(circle at 50% 40%, rgba(242,239,234,.7), rgba(242,239,234,.94)); }
   .panel.hidden { display:none; }
+  #winPanel { justify-content:safe center; overflow-y:auto; }
+  .winBook { display:flex; align-items:center; gap:16px; margin-top:14px; padding:14px 18px; background:rgba(255,255,255,.75);
+    border-radius:20px; text-align:left; width:min(420px,88vw); box-shadow:0 10px 30px rgba(74,31,160,.12); }
+  .winBook img { width:84px; aspect-ratio:1; object-fit:cover; border-radius:6px; flex:none; transform:rotate(-4deg);
+    box-shadow:0 8px 18px rgba(74,31,160,.22); }
+  .winBook p { font-size:14.5px; font-weight:700; color:var(--ink); margin:0; }
+  .winBook .btn { display:inline-block; margin-top:10px; padding:11px 22px; font-size:15px; text-decoration:none; }
   .panel h1 { font-weight:900; font-size:clamp(24px,6vw,34px); letter-spacing:-.5px; text-wrap:balance; max-width:16ch; }
   .panel p { color:var(--ink-soft); font-size:16px; max-width:34ch; line-height:1.5; }
   .btn { margin-top:14px; background:var(--violet); color:#fff; border:none; cursor:pointer;
@@ -93,13 +100,13 @@
     </div>
     <button id="exitBtn" title="Wyjdź" data-g-title="exit">✕</button>
   </div>
-  <div class="caption" id="caption" data-g="cap">Stukaj kryształy — odlatują, jeśli mają wolną drogę</div>
+  <div class="caption" id="caption" data-g="cap">Stukaj kryształy. Odlatują, jeśli mają wolną drogę</div>
 
   <!-- START -->
   <div class="panel" id="startPanel">
     <div class="glang"><span class="gl" data-gl="en">EN</span> | <span class="gl" data-gl="pl">PL</span></div>
     <h1 data-g="startH">Uwolnij wszystkie emocje</h1>
-    <p data-g="startP">Sansit utknął wśród skrystalizowanych emocji. Stukaj kryształ — odlatuje w stronę swojej strzałki, jeśli droga jest wolna. Usuń <b>wszystkie</b>, a czułki Sansita znów rozbłysną.</p>
+    <p data-g="startP">Sansit utknął wśród skrystalizowanych emocji. Stukaj kryształ. Odlatuje w stronę swojej strzałki, jeśli droga jest wolna. Usuń <b>wszystkie</b>, a czułki Sansita znów rozbłysną.</p>
     <div class="how">
       <figure>
         <div class="row">
@@ -118,12 +125,12 @@
         <figcaption class="no" data-g="noCap">coś blokuje = zostaje</figcaption>
       </figure>
     </div>
-    <p style="font-size:13.5px" data-g="startP2">Liczy się czas <b>i</b> ruchy — im szybciej i czyściej, tym więcej punktów. Kto gra?</p>
+    <p style="font-size:13.5px" data-g="startP2">Liczy się czas <b>i</b> ruchy: im szybciej i czyściej, tym więcej punktów. Kto gra?</p>
     <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:8px">
       <button class="btn" data-track="child" data-g="child">👶 Dziecko</button>
       <button class="btn ghost" data-track="adult" data-g="parent">🧑 Rodzic</button>
     </div>
-    <a class="backlink" id="backLink" href="../" data-g="backSite">← Wróć na stronę Sansita</a>
+    <a class="backlink" id="backLink" href="../" data-g="backSite">Wróć na stronę Sansita</a>
   </div>
 
   <!-- WIN (finał ścieżki) -->
@@ -137,7 +144,14 @@
       <input id="nameInput" maxlength="5" placeholder="Imię (5)" autocomplete="off">
       <button id="saveName" data-g="save">Zapisz</button>
     </div>
-    <button class="btn" id="againBtn" data-g="again">Zagraj jeszcze raz ▸</button>
+    <div class="winBook">
+      <img id="winCover" src="../book/cover_web.webp" alt="Sansit">
+      <div>
+        <p data-g="bookP">Sansit ma też swoją książkę do czytania i kolorowania.</p>
+        <a class="btn" id="buyBtn" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-g="buy">Get it on Amazon</a>
+      </div>
+    </div>
+    <button class="btn ghost" id="againBtn" data-g="again">Zagraj jeszcze raz</button>
     <button class="btn ghost" id="closeBtn" data-g="close">Zamknij</button>
   </div>
 </div>
@@ -188,34 +202,36 @@ let curKey='child', curTrack=TRACKS.child;
 // da się też przełączyć w grze. Domyślnie EN (jak strona). ———
 const G={
  pl:{
-  moves:'ruchy', cap:'Stukaj kryształy — odlatują, jeśli mają wolną drogę',
+  moves:'ruchy', cap:'Stukaj kryształy. Odlatują, jeśli mają wolną drogę',
   startH:'Uwolnij wszystkie emocje',
-  startP:'Sansit utknął wśród skrystalizowanych emocji. Stukaj kryształ — odlatuje w stronę swojej strzałki, jeśli droga jest wolna. Usuń <b>wszystkie</b>, a czułki Sansita znów rozbłysną.',
+  startP:'Sansit utknął wśród skrystalizowanych emocji. Stukaj kryształ. Odlatuje w stronę swojej strzałki, jeśli droga jest wolna. Usuń <b>wszystkie</b>, a czułki Sansita znów rozbłysną.',
   okCap:'wolna droga = odlatuje', noCap:'coś blokuje = zostaje',
-  startP2:'Liczy się czas <b>i</b> ruchy — im szybciej i czyściej, tym więcej punktów. Kto gra?',
+  startP2:'Liczy się czas <b>i</b> ruchy: im szybciej i czyściej, tym więcej punktów. Kto gra?',
   child:'👶 Dziecko', parent:'🧑 Rodzic',
-  backSite:'← Wróć na stronę Sansita', exitSite:'Wróć na stronę',
+  backSite:'Wróć na stronę Sansita', exitSite:'Wróć na stronę',
   winH:'🌟 Wszystkie emocje uwolnione!', pts:'pkt',
   winP:'Czułki Sansita znów świecą pełnym kolorem.',
-  namePh:'Imię (5)', save:'Zapisz', again:'Zagraj jeszcze raz ▸', close:'Zamknij', exit:'Wyjdź',
+  bookP:'Sansit ma też swoją książkę do czytania i kolorowania.', buy:'Kup na Amazon.pl · 42 zł',
+  namePh:'Imię (5)', save:'Zapisz', again:'Zagraj jeszcze raz', close:'Zamknij', exit:'Wyjdź',
   tChild:'Dziecko', tParent:'Rodzic',
   stats:(t,m)=>`Czas ${t} · ${m} ruchów`,
-  rank:(n)=>`Nowy rekord — ${n}. miejsce! Wpisz imię na tablicę.`,
+  rank:(n)=>`Nowy rekord: ${n}. miejsce! Wpisz imię na tablicę.`,
  },
  en:{
-  moves:'moves', cap:'Tap the crystals — they fly off when the path is clear',
+  moves:'moves', cap:'Tap the crystals. They fly off when the path is clear',
   startH:'Set all the emotions free',
-  startP:'Sansit is stuck among crystallized emotions. Tap a crystal — it flies off along its arrow if the path is clear. Clear <b>all</b> of them and Sansit’s antennae light up again.',
+  startP:'Sansit is stuck among crystallized emotions. Tap a crystal. It flies off along its arrow if the path is clear. Clear <b>all</b> of them and Sansit’s antennae light up again.',
   okCap:'clear path = flies off', noCap:'blocked = stays',
-  startP2:'Time <b>and</b> moves count — the faster and cleaner, the more points. Who’s playing?',
+  startP2:'Time <b>and</b> moves count: the faster and cleaner, the more points. Who’s playing?',
   child:'👶 Child', parent:'🧑 Parent',
-  backSite:'← Back to the Sansit site', exitSite:'Back to the site',
+  backSite:'Back to the Sansit site', exitSite:'Back to the site',
   winH:'🌟 All emotions set free!', pts:'pts',
   winP:'Sansit’s antennae glow with full color again.',
-  namePh:'Name (5)', save:'Save', again:'Play again ▸', close:'Close', exit:'Exit',
+  bookP:'Sansit also has his own book to read and color.', buy:'Get it on Amazon · $9.99',
+  namePh:'Name (5)', save:'Save', again:'Play again', close:'Close', exit:'Exit',
   tChild:'Child', tParent:'Parent',
   stats:(t,m)=>`Time ${t} · ${m} moves`,
-  rank:(n)=>`New record — #${n}! Add your name to the board.`,
+  rank:(n)=>`New record: #${n}! Add your name to the board.`,
  },
 };
 let glang='en';
@@ -230,6 +246,9 @@ function applyGameLang(l){
   if(sansitCell) document.getElementById('trackName').textContent=(curKey==='child'?T.tChild:T.tParent);
   try{ localStorage.setItem('sansit_lang', l); }catch(e){}
   const bl=document.getElementById('backLink'); if(bl) bl.href='../?lang='+l;
+  // sklep i okładka wg języka (jak na stronie): EN -> Amazon.com, PL -> Amazon.pl
+  const bb=document.getElementById('buyBtn'); if(bb) bb.href = l==='pl' ? 'https://www.amazon.pl/dp/B0HVDC2PC8' : 'https://www.amazon.com/dp/B0H8Z8WJ65';
+  const wc=document.getElementById('winCover'); if(wc) wc.src = l==='pl' ? '../book/cover_web_pl.webp' : '../book/cover_web.webp';
   syncExit();   // po data-g-title: ✕ dostaje etykietę zależną od tego, na którym ekranie jesteśmy
 }
 function initGameLang(){
