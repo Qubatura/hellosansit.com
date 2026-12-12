@@ -118,7 +118,7 @@
   }
   /* pulsująca strzałka NAD napisem — prowadzi wzrok w górę do kulki */
   .logo-wrap .game-tag::before {
-    content:'▲'; font-size:8.5px; line-height:1; margin-bottom:1px; color:var(--violet);
+    display:none; content:''; font-size:8.5px; line-height:1; margin-bottom:1px; color:var(--violet);
     animation:gameArrow 1.3s ease-in-out infinite;
   }
   @keyframes gameBreath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
@@ -276,6 +276,11 @@
     padding:14px 30px; border-radius:999px; font-weight:800; font-size:15px;
     box-shadow:0 10px 24px rgba(107,47,217,.35); transition:transform .15s ease; }
   .book-cta:hover { transform:translateY(-2px); }
+  .bk-note { margin-top:12px; color:var(--ink-soft); font-weight:700; font-size:14px; }
+  .bk-note:empty { display:none; }
+  #buy-end { text-align:center; padding:10px 22px 80px; position:relative; z-index:3; }
+  #buy-end .end-cover { width:min(220px,55vw); aspect-ratio:1; object-fit:cover; display:block; margin:0 auto 26px; border-radius:8px; transform:rotate(-3deg);
+    box-shadow:0 20px 44px rgba(74,31,160,.24), 0 4px 12px rgba(0,0,0,.12); }
   @media (max-width:820px) {
     #book { padding:10px 22px 70px; }
     .book-inner { grid-template-columns:1fr; gap:56px; }
@@ -374,8 +379,7 @@
     position:relative;
   }
   .ab-sandra::before {
-    content:'❝'; position:absolute; top:-6px; left:26px;
-    font-size:64px; color:var(--violet); opacity:.25; line-height:1;
+    content:none;
   }
 
   /* ————— EMOCJE (Blok 3 wewnątrz About) ————— */
@@ -411,7 +415,7 @@
   .sv-card { max-width:560px; margin:0 auto; background:#fff; border-radius:26px;
     padding:clamp(28px,4vw,44px); text-align:center;
     box-shadow:0 22px 60px rgba(74,31,160,.14), 0 4px 14px rgba(90,70,100,.10); }
-  .sv-kicker { color:var(--joy-ink); font-weight:800; font-size:13px; letter-spacing:.6px;
+  .sv-kicker { display:none; color:var(--joy-ink); font-weight:800; font-size:13px; letter-spacing:.6px;
     text-transform:uppercase; margin-bottom:10px; }
   .sv-card h2 { font-weight:900; font-size:clamp(22px,3vw,30px); letter-spacing:-.5px; margin-bottom:8px; }
   .sv-sub { color:var(--ink-soft); font-size:15.5px; margin-bottom:22px; }
@@ -494,7 +498,7 @@
     }
     #scrollcue svg { width:26px; height:26px; stroke:var(--violet); fill:none;
       stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;
-      animation:cueBounce 1.8s ease-in-out infinite; }
+      animation:cueBounce 1.8s ease-in-out 2 both; } /* 12-12: dwa podskoki i stop (ciągły ruch = sztuczny) */
     #scrollveil.hide, #scrollcue.hide { opacity:0; }
   }
   @keyframes cueBounce { 0%,100% { transform:translateY(0); opacity:.5; } 50% { transform:translateY(6px); opacity:1; } }
@@ -532,12 +536,12 @@
     <div id="vig"></div>
   </div>
   <div id="hero-copy">
-    <h1 data-i18n="heroH1">Meet Sansit — feelings have colors!</h1>
-    <p data-i18n="heroP">A little visitor from far away who is just learning what emotions are — exactly like your child.</p>
+    <h1 data-i18n="heroH1">Meet Sansit. Feelings have colors!</h1>
+    <p data-i18n="heroP">A little visitor from far away who is just learning what emotions are, exactly like your child.</p>
     <div class="cta-col">
       <div class="cta-row">
         <a class="cta" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
-        <a class="cta-ghost" href="#about" data-i18n="ctaGhost">Meet Sansit&nbsp;↓</a>
+        <a class="cta-ghost" href="#about" data-i18n="ctaGhost">Meet Sansit</a>
       </div>
       <span id="songBtn" class="song-pill" role="button" tabindex="0" aria-label="Sansit Song">
         <svg class="song-ic ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
@@ -552,7 +556,7 @@
 
 <!-- zaczepka: darmowa kolorowanka → smooth-scroll do ankiety (#survey) -->
 <div class="free-teaser">
-  <a href="#survey" data-i18n="freeGift">Free printable coloring page — download ↓</a>
+  <a href="#survey" data-i18n="freeGift">Free printable coloring page</a>
 </div>
 
 <!-- ————— KSIĄŻKA — „co dostajesz": pokazujemy format (kolor|kontur) zamiast opisywać ————— -->
@@ -566,7 +570,7 @@
       <div class="cover"><img src="book/cover_web.webp" data-pl="book/cover_web_pl.webp" alt="Okładka książki Sansit" loading="lazy"></div>
     </div>
     <div class="book-copy">
-      <div class="price" data-i18n="bkPrice"></div>
+      <div class="price" data-i18n="bkBy"></div>
       <h2 data-i18n="bkH"></h2>
       <p data-i18n="bkP"></p>
       <ul class="feats">
@@ -574,7 +578,8 @@
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4a2 2 0 1 1 4 0V6h3.6v3.6H18a2 2 0 1 1 0 4h-.4V17H14v-.4a2 2 0 1 0-4 0v.4H6.4v-3.4H6a2 2 0 1 1 0-4h.4V6H10v-.6z"/></svg></span><span data-i18n="bkF2"></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M8.8 14.4c.9.9 2 1.3 3.2 1.3s2.3-.4 3.2-1.3"/></svg></span><span data-i18n="bkF3"></span></li>
       </ul>
-      <a class="book-cta" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="cta">Get the book</a>
+      <a class="book-cta" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="bkCta">Get it on Amazon</a>
+      <div class="bk-note" data-i18n="bkNote"></div>
     </div>
   </div>
 </section>
@@ -582,11 +587,9 @@
 <!-- ————— ZAJRZYJ DO ŚRODKA — rozkładówki z książki w języku strony; klik = powiększenie ————— -->
 <section id="inside">
   <div class="in-head">
-    <div class="in-kick" data-i18n="inKick"></div>
     <h2 data-i18n="inH"></h2>
     <p data-i18n="inP"></p>
   </div>
-  <div class="scroll-hint" data-i18n="inHint"></div>
   <div class="in-wrap">
     <button class="in-arr prev" aria-label="&larr;">&lsaquo;</button>
     <div id="inStrip"></div>
@@ -628,7 +631,6 @@
       <h2 data-i18n="ab3H"></h2>
       <div class="sub" data-i18n="ab3P"></div>
     </div>
-    <div class="scroll-hint" data-i18n="stripHint"></div>
     <div id="strip"></div>
   </div>
 
@@ -637,9 +639,14 @@
     <h2 data-i18n="ab4H"></h2>
     <p data-i18n="ab4P1"></p>
     <p data-i18n="ab4P2"></p>
-    <p class="lead" data-i18n="ab4L"></p>
   </div>
 
+</section>
+
+<section id="buy-end">
+  <img class="end-cover" src="book/cover_web.webp" data-pl="book/cover_web_pl.webp" alt="Sansit" loading="lazy">
+  <a class="book-cta" href="https://www.amazon.com/dp/B0H8Z8WJ65" target="_blank" rel="noopener" data-i18n="bkCta">Get it on Amazon</a>
+  <div class="bk-note" data-i18n="bkNote"></div>
 </section>
 
 <!-- ————— ANKIETA — 3 kliki → darmowa kolorowanka PDF (feedback: głębia / sequele / cena) ————— -->
@@ -845,62 +852,59 @@ addEventListener('mousemove', e => {
 // EN = tłumaczenie robocze (finalne po akceptacji PL) —————
 const I18N = {
   en: {
-    navAbout:'About', cta:'Get the book', ctaGhost:'Meet Sansit&nbsp;↓', song:'Sansit Song',
-    freeGift:'Free printable coloring page — download ↓', gameTag:'play', footPrivacy:'Privacy',
-    stripHint:'← swipe through the emotions →',
-    heroH1:'Meet Sansit — feelings have colors!',
-    heroP:'An illustrated book to read and color — a little visitor from far away learning what emotions are, exactly like your child.',
-    bkPrice:'$9.99 · on Amazon',
-    bkH:'Sansit: Joy — 24 pages',
-    bkP:'Every scene tells a piece of the story — and invites your child to color it in. Your child lives the emotion.',
-    inKick:'Look inside', inH:'A story page, and right next to it a page to color',
-    inP:'And Sansit’s backpack holds little tasks for your child: a maze and a space for their own drawing.',
-    inHint:'← swipe · tap to zoom →', inPg:'p.', inBag:'Sansit’s backpack',
-    bkF1:'Story + coloring<small>Full-color scenes with elements ready for crayons.</small>',
-    bkF2:'Activities inside<small>Three mini-activities with Sansit’s backpack.</small>',
-    bkF3:'Made for little hands<small>For ages 4–5 · handy 8.5 × 8.5" square.</small>',
-    ab1H:'Before a child can name emotions — they already feel them.',
+    navAbout:'About', cta:'Get the book', ctaGhost:'Meet Sansit', song:'Sansit Song',
+    freeGift:'Free printable coloring page', gameTag:'play', footPrivacy:'Privacy',
+    heroH1:'Meet Sansit. Feelings have colors!',
+    heroP:'An illustrated book to read and color. A little visitor from far away is just learning what emotions are, exactly like your child.',
+    bkBy:'Created with child psychologist Sandra Sitek', bkCta:'Get it on Amazon · $9.99', bkNote:'',
+    bkH:'Sansit: Joy',
+    bkP:'Every scene tells a piece of the story and invites your child to color it in. Your child lives the emotion together with Sansit.',
+    inH:'Look inside',
+    inP:'A story page, and right next to it the same scene to color. Sansit’s backpack holds little tasks too: a maze and a space for your child’s own drawing.',
+    inPg:'p.', inBag:'Sansit’s backpack',
+    bkF1:'Story + coloring<small>24 pages. Full-color scenes with elements ready for crayons.</small>',
+    bkF2:'Activities inside<small>Three little tasks with Sansit’s backpack.</small>',
+    bkF3:'Made for little hands<small>For ages 4–5. A handy 8.5 × 8.5" square.</small>',
+    ab1H:'Before a child can name emotions, they already feel them.',
     ab1P:'Joy, anger, sadness, fear. Little children feel them with tremendous force, often long before they find the words for them. And we, the grown-ups, don’t always know how to help them understand.',
     ab1L:'That’s exactly why Sansit came to be.',
     ab2H:'Meet Sansit.',
-    ab2P1:'Sansit is a little visitor from very far away who is only just learning what emotions are — exactly like your child. Whenever he feels something, his antennae and his emotion stone change color. <span class="joy-accent">Joy glows like sunshine.</span> Every emotion has its own shade.',
-    ab2P2:'That way a child can <strong>see</strong> an emotion before anyone names it — and learns to recognize feelings the way children learn best: through color, play and a shared story.',
+    ab2P1:'Sansit is a little visitor from very far away who is only just learning what emotions are, exactly like your child. Whenever he feels something, his antennae and his emotion stone change color. <span class="joy-accent">Joy glows like sunshine.</span> Every emotion has its own shade.',
+    ab2P2:'That way a child can <strong>see</strong> an emotion before anyone names it. That is how children learn best: through color, play and a shared story.',
     ab2C:'Sansit doesn’t lecture. Sansit feels together with your child.',
     ab3H:'Joy is just the beginning.',
-    ab3P:'The first book — <em>Sansit: Joy</em> — is all about joy. But Sansit is only starting his journey through the world of feelings. Ahead of him: anger, sadness, fear and many more emotions — each with its own color and its own story.',
+    ab3P:'The first book, <em>Sansit: Joy</em>, is all about joy. But Sansit is only starting his journey through the world of feelings. Ahead of him are anger, sadness, fear and many more emotions, each with its own color and its own story.',
     ab4H:'Where Sansit came from.',
-    ab4P1:'Behind Sansit is Sandra — a psychologist who helps children make friends with their emotions every day. It was in conversations with her that the idea was born: to turn all of that into something a child can hold, color and feel.',
-    ab4P2:'Sandra watched over every scene, every emotion and every word — so that Sansit doesn’t just entertain, but truly helps. Her trace is even hidden in Sansit’s very name.',
-    ab4L:'Because the best stories for children are born where heart meets knowledge.',
+    ab4P1:'Behind Sansit is Sandra, a psychologist who helps children make friends with their emotions every day. The idea was born in conversations with her: to turn all of that into something a child can hold, color and feel.',
+    ab4P2:'Sandra watched over every scene, every emotion and every word, so that Sansit doesn’t just entertain but truly helps. Her trace is even hidden in Sansit’s very name.',
   },
   pl: {
-    navAbout:'O Sansicie', cta:'Kup książkę', ctaGhost:'Poznaj Sansita&nbsp;↓', song:'Piosenka Sansita',
-    freeGift:'Darmowa kolorowanka do druku — pobierz ↓', gameTag:'graj', footPrivacy:'Prywatność',
-    stripHint:'← przewiń przez emocje →',
-    heroH1:'Poznaj Sansita — emocje mają kolory!',
-    heroP:'Ilustrowana książka do czytania i kolorowania — mały przybysz z daleka, który dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko.',
-    bkPrice:'42 zł · na Amazon.pl',
-    bkH:'Sansit: Radość — 24 strony',
-    bkP:'Każda scena opowiada kawałek historii — i od razu zaprasza do pokolorowania. Dziecko przeżywa emocję.',
-    inKick:'Zajrzyj do środka', inH:'Strona z historią, a obok strona do kolorowania',
-    inP:'A w plecaku Sansita czekają zadania dla dziecka: labirynt i miejsce na własny rysunek.',
-    inHint:'← przewiń · kliknij, żeby powiększyć →', inPg:'str.', inBag:'Plecak Sansita',
-    bkF1:'Historia + kolorowanie<small>Pełnokolorowe sceny z elementami pod kredkę.</small>',
-    bkF2:'Aktywności w środku<small>Trzy mikroaktywności z plecakiem Sansita.</small>',
-    bkF3:'Dla małych rąk<small>Dla dzieci 4–5 lat · kwadrat ~21,5 × 21,5 cm, poręczny — zabierzesz wszędzie.</small>',
-    ab1H:'Zanim dziecko nauczy się nazywać emocje — już je czuje.',
+    navAbout:'O Sansicie', cta:'Kup książkę', ctaGhost:'Poznaj Sansita', song:'Piosenka Sansita',
+    freeGift:'Darmowa kolorowanka do druku', gameTag:'graj', footPrivacy:'Prywatność',
+    heroH1:'Poznaj Sansita. Emocje mają kolory!',
+    heroP:'Ilustrowana książka do czytania i kolorowania. Mały przybysz z daleka dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko.',
+    bkBy:'Napisana z psycholożką dziecięcą Sandrą Sitek', bkCta:'Kup na Amazon.pl · 42 zł',
+    bkNote: new Date() < new Date('2026-12-19T00:00:00+01:00') ? 'Zamów do 18 grudnia, a książka dotrze przed Świętami.' : '',
+    bkH:'Sansit: Radość',
+    bkP:'Każda scena opowiada kawałek historii i od razu zaprasza do kolorowania. Dziecko przeżywa emocję razem z Sansitem.',
+    inH:'Zajrzyj do środka',
+    inP:'Strona z historią, a obok ta sama scena do kolorowania. W plecaku Sansita czekają też zadania: labirynt i miejsce na własny rysunek.',
+    inPg:'str.', inBag:'Plecak Sansita',
+    bkF1:'Historia + kolorowanie<small>24 strony. Pełnokolorowe sceny z elementami pod kredkę.</small>',
+    bkF2:'Aktywności w środku<small>Trzy zadania z plecakiem Sansita.</small>',
+    bkF3:'Dla małych rąk<small>Dla dzieci 4–6 lat. Poręczny kwadrat 21,5 × 21,5 cm.</small>',
+    ab1H:'Zanim dziecko nauczy się nazywać emocje, już je czuje.',
     ab1P:'Radość, złość, smutek, strach. Małe dziecko przeżywa je z ogromną siłą, często zanim znajdzie na nie słowa. A my, dorośli, nie zawsze wiemy, jak mu pomóc je zrozumieć.',
     ab1L:'Sansit powstał właśnie po to.',
     ab2H:'Poznaj Sansita.',
-    ab2P1:'Sansit to mały przybysz z bardzo daleka, który dopiero uczy się, czym są emocje — zupełnie jak Twoje dziecko. Kiedy coś czuje, jego czułki i kamień emocji zmieniają kolor. <span class="joy-accent">Radość świeci jak słońce.</span> Każda emocja ma swoją barwę.',
-    ab2P2:'Dzięki temu dziecko <strong>widzi</strong> emocję, zanim ktokolwiek ją nazwie. Uczy się ją rozpoznawać tak, jak dzieci uczą się najlepiej — przez kolor, zabawę i wspólną historię.',
+    ab2P1:'Sansit to mały przybysz z bardzo daleka, który dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko. Kiedy coś czuje, jego czułki i kamień emocji zmieniają kolor. <span class="joy-accent">Radość świeci jak słońce.</span> Każda emocja ma swoją barwę.',
+    ab2P2:'Dzięki temu dziecko <strong>widzi</strong> emocję, zanim ktokolwiek ją nazwie. Tak dzieci uczą się najlepiej: przez kolor, zabawę i wspólną historię.',
     ab2C:'Sansit nie poucza. Sansit czuje razem z dzieckiem.',
     ab3H:'Radość to dopiero początek.',
-    ab3P:'Pierwsza książka — <em>Sansit: Radość</em> — opowiada o radości. Ale Sansit dopiero zaczyna swoją podróż przez świat uczuć. Przed nim jeszcze złość, smutek, strach i wiele innych emocji — każda ze swoim kolorem i swoją historią.',
+    ab3P:'Pierwsza książka, <em>Sansit: Radość</em>, opowiada o radości. Ale Sansit dopiero zaczyna swoją podróż przez świat uczuć. Przed nim jeszcze złość, smutek, strach i wiele innych emocji, każda ze swoim kolorem i swoją historią.',
     ab4H:'Skąd wziął się Sansit.',
-    ab4P1:'Za Sansitem stoi Sandra — psycholożka, która na co dzień pomaga dzieciom oswajać emocje. To z rozmów z nią narodził się pomysł, żeby zrobić z tego coś, co dziecko może wziąć do ręki, pokolorować i poczuć.',
-    ab4P2:'Sandra czuwała nad każdą sceną, każdą emocją i każdym słowem — tak, żeby Sansit nie tylko bawił, ale i naprawdę pomagał. A jej ślad jest nawet w samym imieniu Sansita.',
-    ab4L:'Bo najlepsze historie dla dzieci rodzą się tam, gdzie spotyka się serce i wiedza.',
+    ab4P1:'Za Sansitem stoi Sandra, psycholożka, która na co dzień pomaga dzieciom oswajać emocje. Pomysł narodził się w rozmowach z nią: zrobić z tego coś, co dziecko może wziąć do ręki, pokolorować i poczuć.',
+    ab4P2:'Sandra czuwała nad każdą sceną, każdą emocją i każdym słowem, żeby Sansit nie tylko bawił, ale naprawdę pomagał. Jej ślad jest nawet w samym imieniu Sansita.',
   },
 };
 let lang = 'en';
@@ -941,36 +945,36 @@ const SURVEY = {
   en: {
     kicker:'Free coloring page',
     h:'Already have Sansit?',
-    sub:'Three quick taps — and a coloring page is yours.',
+    sub:'Three quick taps and the coloring page is yours.',
     qs:[
       { q:'Do you feel Sansit is more than an ordinary coloring book?', a:['Absolutely','A little','Not really'] },
       { q:'Does your child ask about more Sansit stories?',              a:['Yes, often','Sometimes','Not yet'] },
       { q:'The price of the book feels…',                               a:['Just right','A bit high','I’d pay more'] },
     ],
     thanksH:'Thank you!', thanksP:'Here’s your Sansit coloring page.',
-    download:'Download coloring page ↓',
+    download:'Download the coloring page',
     emailQ:'Want to be first to get new Sansit coloring pages and news?',
     emailPh:'your@email.com',
     consent:'Yes, send me new Sansit coloring pages and news. ', consentLink:'Privacy',
     save:'Keep me in the loop', savedH:'You’re on the list',
-    savedP:'We’ll let you know when new coloring pages and Sansit adventures arrive.', back:'‹ back',
+    savedP:'We’ll let you know when new coloring pages and Sansit adventures arrive.', back:'Back',
   },
   pl: {
     kicker:'Darmowa kolorowanka',
     h:'Masz już Sansita?',
-    sub:'Trzy szybkie kliknięcia — i kolorowanka jest Twoja.',
+    sub:'Trzy szybkie kliknięcia i kolorowanka jest Twoja.',
     qs:[
       { q:'Czujesz, że Sansit to coś więcej niż zwykła kolorowanka?', a:['Zdecydowanie','Trochę','Nie bardzo'] },
       { q:'Czy dziecko dopytuje o kolejne historie Sansita?',         a:['Tak, często','Czasem','Jeszcze nie'] },
       { q:'Cena książki jest…',                                       a:['W sam raz','Trochę za wysoka','Dałbym więcej'] },
     ],
     thanksH:'Dziękujemy!', thanksP:'Oto Twoja kolorowanka Sansita.',
-    download:'Pobierz kolorowankę ↓',
+    download:'Pobierz kolorowankę',
     emailQ:'Chcesz pierwszy dostawać nowe kolorowanki i wieści o Sansicie?',
     emailPh:'twoj@email.com',
     consent:'Tak, wysyłajcie mi nowe kolorowanki i nowości Sansita. ', consentLink:'Prywatność',
     save:'Chcę być na bieżąco', savedH:'Jesteś na liście',
-    savedP:'Damy znać, gdy pojawią się nowe kolorowanki i przygody Sansita.', back:'‹ wróć',
+    savedP:'Damy znać, gdy pojawią się nowe kolorowanki i przygody Sansita.', back:'Wróć',
   },
 };
 let svStep = 0;                 // 0..2 = pytania, 3 = nagroda
