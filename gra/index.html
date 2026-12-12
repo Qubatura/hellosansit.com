@@ -234,7 +234,10 @@ function applyGameLang(l){
 }
 function initGameLang(){
   let l='en';
-  try{ l=new URLSearchParams(location.search).get('lang') || localStorage.getItem('sansit_lang') || 'en'; }
+  try{
+    const browserPl=/^pl\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');
+    l=new URLSearchParams(location.search).get('lang') || localStorage.getItem('sansit_lang') || (browserPl?'pl':'en');
+  }
   catch(e){ l='en'; }
   applyGameLang(l);
 }

@@ -284,6 +284,65 @@
     .book-cta { display:block; width:max-content; max-width:100%; margin-inline:auto; }
   }
 
+  /* ————— ZAJRZYJ DO ŚRODKA (12-10): pasek rozkładówek + powiększenie; plecak = akcent fioletu ————— */
+  #inside { padding:10px 0 70px; position:relative; z-index:3; }
+  .in-head { max-width:720px; margin:0 auto 18px; padding:0 24px; text-align:center; }
+  .in-kick { color:var(--joy-ink); font-weight:800; font-size:13px; letter-spacing:.6px; text-transform:uppercase; margin-bottom:10px; }
+  .in-head h2 { font-weight:900; font-size:clamp(22px,3vw,34px); letter-spacing:-.5px; margin-bottom:12px; text-wrap:balance; }
+  .in-head p { color:var(--ink-soft); line-height:1.7; font-size:17px; text-wrap:pretty; }
+  #inside .scroll-hint { text-align:center; color:var(--ink-soft); font-size:12.5px; font-weight:700; letter-spacing:.4px; margin:6px 0 10px; opacity:.75; }
+  .in-wrap { position:relative; }
+  #inStrip { display:flex; gap:28px; overflow-x:auto; padding:18px max(24px, calc(50vw - 560px)) 34px;
+    scroll-snap-type:x mandatory; scrollbar-width:none; perspective:1600px;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            mask-image:linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  #inStrip::-webkit-scrollbar { display:none; }
+  .sp-card { flex:0 0 min(560px, 84vw); scroll-snap-align:center; background:none; border:0; padding:0;
+    font-family:inherit; color:inherit; text-align:left; cursor:zoom-in; }
+  .sp-card:focus { outline:none; }
+  .sp-card:focus-visible .sp-book { outline:3px solid var(--violet); outline-offset:4px; }
+  .sp-book { position:relative; border-radius:10px; overflow:hidden; background:#fff; aspect-ratio:2/1;
+    box-shadow:0 24px 56px rgba(74,31,160,.16), 0 6px 16px rgba(90,70,100,.12);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  .sp-book img { width:100%; height:100%; object-fit:cover; display:block; }
+  /* grzbiet książki: cień w środku rozkładówki, jak w .spread */
+  .sp-book::after { content:''; position:absolute; top:0; bottom:0; left:50%; width:30px; transform:translateX(-50%);
+    background:linear-gradient(90deg, transparent, rgba(0,0,0,.14), rgba(0,0,0,.05), rgba(0,0,0,.14), transparent); pointer-events:none; }
+  .sp-card.bag .sp-book { box-shadow:0 0 0 3px rgba(107,47,217,.55), 0 24px 56px rgba(74,31,160,.24), 0 6px 16px rgba(90,70,100,.12); }
+  @media (hover:hover) {
+    .sp-card:hover .sp-book { transform:translateY(-6px) rotateX(3deg); box-shadow:0 34px 70px rgba(74,31,160,.22), 0 8px 20px rgba(90,70,100,.14); }
+    .sp-card.bag:hover .sp-book { box-shadow:0 0 0 3px rgba(107,47,217,.7), 0 34px 70px rgba(74,31,160,.28), 0 8px 20px rgba(90,70,100,.14); }
+  }
+  .sp-cap { display:flex; align-items:center; gap:10px; margin-top:14px; padding:0 4px; font-weight:800; font-size:15.5px; }
+  .sp-pg { color:var(--ink-soft); font-size:12.5px; font-weight:700; letter-spacing:.4px; white-space:nowrap; }
+  .sp-chip { margin-left:auto; flex:none; background:var(--violet); color:#fff; font-size:11.5px; font-weight:800;
+    letter-spacing:.3px; padding:5px 11px; border-radius:999px; white-space:nowrap; }
+  .in-arr { position:absolute; top:calc(50% - 30px); width:46px; height:46px; border-radius:50%; border:0;
+    background:#fff; color:var(--violet); font-size:22px; font-weight:900; cursor:pointer; z-index:2;
+    box-shadow:0 8px 22px rgba(74,31,160,.18); display:grid; place-items:center; transition:transform .15s ease; }
+  .in-arr:hover { transform:scale(1.08); }
+  .in-arr.prev { left:max(12px, calc(50vw - 600px)); } .in-arr.next { right:max(12px, calc(50vw - 600px)); }
+  @media (hover:none), (max-width:820px) { .in-arr { display:none; } }
+  /* telefon: karta na środku, następna wystaje z prawej → widać, że jest więcej */
+  @media (max-width:820px) { #inStrip { gap:14px; padding-inline:12vw; } .sp-card { flex-basis:76vw; } .sp-cap { font-size:14.5px; } }
+  /* powiększenie */
+  #lb { position:fixed; inset:0; z-index:100; background:rgba(24,16,40,.9); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; padding:20px; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  #lb.on { opacity:1; pointer-events:auto; }
+  #lb .lb-frame { border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.5); line-height:0; }
+  #lb img { -webkit-user-drag:none; -webkit-touch-callout:none; user-select:none; max-width:min(96vw, 1120px); max-height:80vh; width:auto; height:auto; display:block; }
+  /* telefon w pionie: jedna strona naraz (połowa rozkładówki), czytelny tekst */
+  #lb.one .lb-frame { width:min(94vw, 74vh); aspect-ratio:1; }
+  #lb.one img { width:200%; height:100%; max-width:none; max-height:none; transition:transform .3s ease; }
+  #lb.one.h1 img { transform:translateX(-50%); }
+  #lb .lb-cap { color:#fff; font-weight:800; font-size:16px; text-align:center; }
+  #lb .lb-cap small { display:block; opacity:.65; font-size:12.5px; font-weight:700; margin-top:3px; }
+  #lb button { position:absolute; border:0; background:rgba(255,255,255,.12); color:#fff; border-radius:50%;
+    width:48px; height:48px; font-size:22px; font-weight:900; cursor:pointer; }
+  #lb button:hover { background:rgba(255,255,255,.22); }
+  #lb .lb-x { top:16px; right:16px; } #lb .lb-p { left:16px; top:calc(50% - 24px); } #lb .lb-n { right:16px; top:calc(50% - 24px); }
+  @media (max-width:820px) { #lb .lb-p, #lb .lb-n { top:auto; bottom:22px; } #lb .lb-p { left:calc(50% - 60px); } #lb .lb-n { right:calc(50% - 60px); } }
+
   /* ————— ABOUT — narracja: potrzeba → Sansit → świat emocji → Sandra ————— */
   #about { padding:90px 24px 40px; }
   #about .blk { max-width:660px; margin:0 auto 90px; }
@@ -501,10 +560,10 @@
   <div class="book-inner">
     <div class="book-visual">
       <div class="spread">
-        <img src="book/spread_color.webp" alt="Sansit: Joy — scena w pełnym kolorze z historią" loading="lazy">
+        <img src="book/spread_color.webp" data-pl="book/spread_color_pl.webp" alt="Sansit — scena w pełnym kolorze z historią" loading="lazy">
         <img src="book/spread_outline.webp" alt="Ta sama scena w konturze, gotowa do pokolorowania" loading="lazy">
       </div>
-      <div class="cover"><img src="book/cover_web.webp" alt="Okładka książki Sansit: Joy" loading="lazy"></div>
+      <div class="cover"><img src="book/cover_web.webp" data-pl="book/cover_web_pl.webp" alt="Okładka książki Sansit" loading="lazy"></div>
     </div>
     <div class="book-copy">
       <div class="price" data-i18n="bkPrice"></div>
@@ -519,6 +578,28 @@
     </div>
   </div>
 </section>
+
+<!-- ————— ZAJRZYJ DO ŚRODKA — rozkładówki z książki w języku strony; klik = powiększenie ————— -->
+<section id="inside">
+  <div class="in-head">
+    <div class="in-kick" data-i18n="inKick"></div>
+    <h2 data-i18n="inH"></h2>
+    <p data-i18n="inP"></p>
+  </div>
+  <div class="scroll-hint" data-i18n="inHint"></div>
+  <div class="in-wrap">
+    <button class="in-arr prev" aria-label="&larr;">&lsaquo;</button>
+    <div id="inStrip"></div>
+    <button class="in-arr next" aria-label="&rarr;">&rsaquo;</button>
+  </div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lb-frame"><img alt=""></div>
+  <div class="lb-cap"></div>
+  <button class="lb-x" aria-label="Zamknij">&times;</button>
+  <button class="lb-p" aria-label="&larr;">&lsaquo;</button>
+  <button class="lb-n" aria-label="&rarr;">&rsaquo;</button>
+</div>
 
 <!-- ————— ABOUT — teksty PL robocze (brief v1.0); EN po akceptacji Sandry ————— -->
 <section id="about">
@@ -772,6 +853,9 @@ const I18N = {
     bkPrice:'$9.99 · on Amazon',
     bkH:'Sansit: Joy — 24 pages',
     bkP:'Every scene tells a piece of the story — and invites your child to color it in. Your child lives the emotion.',
+    inKick:'Look inside', inH:'A story page, and right next to it a page to color',
+    inP:'And Sansit’s backpack holds little tasks for your child: a maze and a space for their own drawing.',
+    inHint:'← swipe · tap to zoom →', inPg:'p.', inBag:'Sansit’s backpack',
     bkF1:'Story + coloring<small>Full-color scenes with elements ready for crayons.</small>',
     bkF2:'Activities inside<small>Three mini-activities with Sansit’s backpack.</small>',
     bkF3:'Made for little hands<small>For ages 4–5 · handy 8.5 × 8.5" square.</small>',
@@ -795,9 +879,12 @@ const I18N = {
     stripHint:'← przewiń przez emocje →',
     heroH1:'Poznaj Sansita — emocje mają kolory!',
     heroP:'Ilustrowana książka do czytania i kolorowania — mały przybysz z daleka, który dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko.',
-    bkPrice:'$9.99 · na Amazon',
-    bkH:'Sansit: Joy — 24 strony',
+    bkPrice:'42 zł · na Amazon.pl',
+    bkH:'Sansit: Radość — 24 strony',
     bkP:'Każda scena opowiada kawałek historii — i od razu zaprasza do pokolorowania. Dziecko przeżywa emocję.',
+    inKick:'Zajrzyj do środka', inH:'Strona z historią, a obok strona do kolorowania',
+    inP:'A w plecaku Sansita czekają zadania dla dziecka: labirynt i miejsce na własny rysunek.',
+    inHint:'← przewiń · kliknij, żeby powiększyć →', inPg:'str.', inBag:'Plecak Sansita',
     bkF1:'Historia + kolorowanie<small>Pełnokolorowe sceny z elementami pod kredkę.</small>',
     bkF2:'Aktywności w środku<small>Trzy mikroaktywności z plecakiem Sansita.</small>',
     bkF3:'Dla małych rąk<small>Dla dzieci 4–5 lat · kwadrat ~21,5 × 21,5 cm, poręczny — zabierzesz wszędzie.</small>',
@@ -809,7 +896,7 @@ const I18N = {
     ab2P2:'Dzięki temu dziecko <strong>widzi</strong> emocję, zanim ktokolwiek ją nazwie. Uczy się ją rozpoznawać tak, jak dzieci uczą się najlepiej — przez kolor, zabawę i wspólną historię.',
     ab2C:'Sansit nie poucza. Sansit czuje razem z dzieckiem.',
     ab3H:'Radość to dopiero początek.',
-    ab3P:'Pierwsza książka — <em>Sansit: Joy</em> — opowiada o radości. Ale Sansit dopiero zaczyna swoją podróż przez świat uczuć. Przed nim jeszcze złość, smutek, strach i wiele innych emocji — każda ze swoim kolorem i swoją historią.',
+    ab3P:'Pierwsza książka — <em>Sansit: Radość</em> — opowiada o radości. Ale Sansit dopiero zaczyna swoją podróż przez świat uczuć. Przed nim jeszcze złość, smutek, strach i wiele innych emocji — każda ze swoim kolorem i swoją historią.',
     ab4H:'Skąd wziął się Sansit.',
     ab4P1:'Za Sansitem stoi Sandra — psycholożka, która na co dzień pomaga dzieciom oswajać emocje. To z rozmów z nią narodził się pomysł, żeby zrobić z tego coś, co dziecko może wziąć do ręki, pokolorować i poczuć.',
     ab4P2:'Sandra czuwała nad każdą sceną, każdą emocją i każdym słowem — tak, żeby Sansit nie tylko bawił, ale i naprawdę pomagał. A jej ślad jest nawet w samym imieniu Sansita.',
@@ -967,12 +1054,71 @@ function svSaveEmail(email) {
   svEmailSent = true; svRender();
 }
 
-// Sklep wg języka: EN -> Amazon.com, PL -> Amazon.pl
-const AMAZON = { en: 'https://www.amazon.com/dp/B0H8Z8WJ65', pl: 'https://www.amazon.pl/dp/B0H8Z8WJ65' };
+// ZAJRZYJ DO ŚRODKA: [plik, PL, EN, plecak?] — obrazki z plików KDP, osobno dla wydania PL i EN.
+// Celowo 4 rozkładówki, niska rozdzielczość i znak wodny na stronach do kolorowania (_tools/podglad-stron.py):
+// pokazujemy książkę, nie rozdajemy jej do druku.
+const INSIDE = [
+  ['06-07', 'Labirynt: idź śladem wody', 'Maze: follow the water', true],
+  ['10-11', 'Liście tańczą na wietrze', 'Leaves dancing in the wind'],
+  ['16-17', 'Motyl na czułku', 'A butterfly on his antenna'],
+  ['20-21', 'Narysuj swoją radość', 'Draw your joy', true],
+];
+const inSrc = k => `book/inside/${lang}-${INSIDE[k][0]}.webp`;
+const inPages = k => INSIDE[k][0].replace('-', '–').replace(/^0/, '').replace(/–0/, '–');
+function renderInside() {
+  const T = I18N[lang];
+  document.getElementById('inStrip').innerHTML = INSIDE.map(([f, pl, en, bag], k) =>
+    `<button class="sp-card${bag ? ' bag' : ''}" data-k="${k}">
+       <div class="sp-book"><img src="${inSrc(k)}" alt="${lang === 'pl' ? pl : en}" loading="lazy" draggable="false" width="1120" height="560"></div>
+       <div class="sp-cap"><span class="sp-pg">${T.inPg} ${inPages(k)}</span><span>${lang === 'pl' ? pl : en}</span>${bag ? `<span class="sp-chip">${T.inBag}</span>` : ''}</div>
+     </button>`).join('');
+}
+const lb = document.getElementById('lb'); let lbK = 0, lbH = 0;
+const lbOne = () => matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+function lbShow(k, h = 0) {
+  lbK = (k + INSIDE.length) % INSIDE.length; lbH = h;
+  const [f, pl, en, bag] = INSIDE[lbK], T = I18N[lang], one = lbOne();
+  lb.classList.toggle('one', one); lb.classList.toggle('h1', one && h === 1);
+  lb.querySelector('img').src = inSrc(lbK);
+  lb.querySelector('img').alt = lang === 'pl' ? pl : en;
+  const pg = one ? String(+f.split('-')[h]) : inPages(lbK);
+  lb.querySelector('.lb-cap').innerHTML = `${lang === 'pl' ? pl : en}<small>${T.inPg} ${pg}${bag ? ' · ' + T.inBag : ''}</small>`;
+}
+const lbNext = () => lbOne() && lbH === 0 ? lbShow(lbK, 1) : lbShow(lbK + 1, 0);
+const lbPrev = () => lbOne() && lbH === 1 ? lbShow(lbK, 0) : lbShow(lbK - 1, lbOne() ? 1 : 0);
+function lbOpen(k) { lbShow(k); lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+function lbClose() { lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+document.getElementById('inStrip').addEventListener('click', e => { const c = e.target.closest('.sp-card'); if (c) lbOpen(+c.dataset.k); });
+lb.querySelector('.lb-x').onclick = lbClose;
+lb.querySelector('.lb-p').onclick = e => { e.stopPropagation(); lbPrev(); };
+lb.querySelector('.lb-n').onclick = e => { e.stopPropagation(); lbNext(); };
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+// podgląd, nie plik do pobrania: bez menu „zapisz obraz” i przeciągania (prosta bariera, prawdziwa ochrona = znak wodny)
+['#lb', '#inStrip', '#book'].forEach(q => document.querySelector(q).addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); }));
+document.querySelectorAll('#book img').forEach(im => im.draggable = false);
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbPrev(); else if (e.key === 'ArrowRight') lbNext();
+});
+let lbX = null;
+lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 50) (dx < 0 ? lbNext : lbPrev)(); });
+document.querySelectorAll('.in-arr').forEach(b => b.addEventListener('click', () => {
+  const st = document.getElementById('inStrip'), w = st.querySelector('.sp-card').offsetWidth + 28;
+  st.scrollBy({ left: b.classList.contains('next') ? w : -w, behavior: 'smooth' });
+}));
+
+// Sklep wg języka: EN -> Amazon.com (wydanie EN), PL -> Amazon.pl (wydanie PL „Sansit: Radość”)
+const AMAZON = { en: 'https://www.amazon.com/dp/B0H8Z8WJ65', pl: 'https://www.amazon.pl/dp/B0HVDC2PC8' };
 function setLang(l) {
   lang = l;
   document.documentElement.lang = l;
   document.querySelectorAll('a[href*="amazon."]').forEach(a => { a.href = AMAZON[l]; });
+  // okładka i strona z książki w języku wydania
+  document.querySelectorAll('img[data-pl]').forEach(im => {
+    if (!im.dataset.en) im.dataset.en = im.getAttribute('src');
+    im.src = l === 'pl' ? im.dataset.pl : im.dataset.en;
+  });
   // przekaż język do gry (osobna strona /gra/): localStorage + ?lang w linku-kulce
   try { localStorage.setItem('sansit_lang', l); } catch(e) {}
   const gd = document.querySelector('.game-door');
@@ -983,17 +1129,20 @@ function setLang(l) {
   });
   document.querySelectorAll('.lang').forEach(el => el.classList.toggle('on', el.dataset.lang === l));
   renderStrip(l);
+  renderInside();
   svRender();
   // jeśli piosenka aktualnie gra — przełącz ją na nowy język (DOM, bezpieczne na init/TDZ)
   const sb = document.getElementById('songBtn');
   if (sb && sb.classList.contains('playing')) playSong();
 }
 document.querySelectorAll('.lang').forEach(el => el.addEventListener('click', () => setLang(el.dataset.lang)));
-// 07-22: EN pozostaje domyślny (rynek KDP), ale wracając z gry po polsku (?lang=pl)
-// albo po wcześniejszym wyborze PL strona nie przeskakuje z powrotem na angielski.
+// Język: ?lang w adresie > wcześniejszy wybór gościa > główny język przeglądarki (polski -> PL, reszta -> EN).
 (function initLang(){
   let l = 'en';
-  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sansit_lang') || 'en'; }
+  try {
+    const browserPl = /^pl\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '');
+    l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sansit_lang') || (browserPl ? 'pl' : 'en');
+  }
   catch(e) { l = 'en'; }
   setLang(l === 'pl' ? 'pl' : 'en');
 })();
