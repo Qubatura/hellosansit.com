@@ -111,8 +111,8 @@
   .logo-wrap .game-tag {
     position:absolute; left:var(--ballX); top:88%; transform:translateX(-50%);
     display:flex; flex-direction:column; align-items:center; gap:0px;
-    font:800 12px/1 'Nunito','Segoe UI',sans-serif; letter-spacing:1.6px; text-transform:lowercase;
-    color:var(--violet); pointer-events:none; white-space:nowrap;
+    font:800 14px/1 'Nunito','Segoe UI',sans-serif; letter-spacing:.3px; text-decoration:none; /* 16.12: większy, pełny napis, klikalny */
+    color:var(--violet); white-space:nowrap;
     text-shadow:0 1px 2px rgba(242,239,234,.95); /* czytelność nad logo/tłem */
     animation:gameBreath 2.4s ease-in-out infinite; /* stały „oddech" zamiast migania */
   }
@@ -153,7 +153,7 @@
     header .right { gap:13px; font-size:12px; }
     header .cta-mini { padding:7px 14px; font-size:12px; }
     #musicBtn { font-size:16px; }
-    .logo-wrap .game-tag { font-size:11px; letter-spacing:1.3px; top:90%; }
+    .logo-wrap .game-tag { font-size:12.5px; letter-spacing:.2px; top:90%; }
     .logo-wrap .game-tag::before { font-size:8px; }
   }
 
@@ -201,11 +201,14 @@
   .song-pill {
     position:relative; overflow:hidden;
     display:inline-flex; align-items:center; justify-content:center; gap:9px; margin-top:14px;
-    font-weight:800; font-size:14px; color:var(--ink-soft);
-    border:2px dashed rgba(107,47,217,.35); padding:9px 22px; border-radius:999px;
+    font-weight:800; font-size:14px; color:var(--violet);
+    background:rgba(255,255,255,.7); border:1.5px solid rgba(107,47,217,.35); padding:9px 22px 9px 10px; border-radius:999px;
+    box-shadow:0 6px 18px rgba(107,47,217,.10);
     cursor:pointer; transition:color .15s ease, border-color .15s ease, transform .15s ease;
   }
-  .song-pill:hover { color:var(--violet); border-color:var(--violet); transform:translateY(-1px); }
+  /* 16.12: przerywana ramka wyglądała jak „nieaktywne” → pełna, jak reszta rodziny; play w fioletowym kółku */
+  .song-pill .song-ic { width:26px; height:26px; padding:6px; border-radius:50%; background:var(--violet); color:#fff; }
+  .song-pill:hover { border-color:var(--violet); transform:translateY(-1px); }
   /* stan „gra" — ramka pełna, akcenty violet (jasne tło, by pasek postępu był widoczny) */
   .song-pill.playing { color:var(--violet); border-style:solid; border-color:var(--violet); }
   /* ikona play/pause — własny SVG zamiast emoji nutki */
@@ -225,10 +228,14 @@
      Discovery darmowej kolorowanki (ankieta była zakopana na dole). Złoto = „prezent". */
   .free-teaser { display:flex; justify-content:center; padding:2px 24px 34px; position:relative; z-index:3; }
   .free-teaser a { display:inline-flex; align-items:center; gap:9px; text-decoration:none; cursor:pointer;
-    background:#FBF6C9; color:#7A6410; font-weight:800; font-size:14px;
-    padding:11px 22px; border-radius:999px; border:1.5px solid #EFE39A;
-    box-shadow:0 6px 18px rgba(246,233,107,.35); transition:transform .15s ease, box-shadow .15s ease; }
-  .free-teaser a:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(246,233,107,.5); }
+    background:rgba(255,255,255,.7); color:var(--violet); font-weight:800; font-size:14px;
+    padding:11px 22px; border-radius:999px; border:1.5px solid rgba(107,47,217,.35);
+    box-shadow:0 6px 18px rgba(107,47,217,.10); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  /* „nasz” znak zamiast emoji: świecąca kulka z czułka Sansita (jak kropka nad i w logo) */
+  .free-teaser a::before { content:""; width:11px; height:11px; border-radius:50%; flex:none;
+    background:radial-gradient(circle at 35% 35%, #FFD3F6 0%, #F06AD8 45%, #B832C4 100%);
+    box-shadow:0 0 8px 2px rgba(240,106,216,.55); }
+  .free-teaser a:hover { transform:translateY(-2px); border-color:var(--violet); box-shadow:0 10px 24px rgba(107,47,217,.18); }
   @media (max-width:600px) { .free-teaser { padding:0 20px 26px; } .free-teaser a { font-size:13px; padding:10px 18px; } }
 
   @media (max-width:820px) {
@@ -264,7 +271,7 @@
     transform:rotate(-6deg); background:#fff; overflow:hidden;
     box-shadow:0 20px 44px rgba(74,31,160,.24), 0 4px 12px rgba(0,0,0,.12); border:1px solid rgba(0,0,0,.04); }
   .cover img { width:100%; height:100%; object-fit:cover; display:block; }
-  .book-copy .price { color:var(--joy-ink); font-weight:800; font-size:16px; margin-bottom:6px; letter-spacing:.3px; }
+  .book-copy .price { color:var(--violet); font-weight:800; font-size:16px; margin-bottom:6px; letter-spacing:.3px; }
   .book-copy h2 { font-weight:900; font-size:clamp(24px,3vw,36px); letter-spacing:-.5px; margin-bottom:16px; text-wrap:balance; }
   .book-copy > p { color:var(--ink-soft); line-height:1.7; font-size:17px; margin-bottom:24px; max-width:42ch; }
   .feats { list-style:none; display:flex; flex-direction:column; gap:16px; margin-bottom:28px; }
@@ -517,7 +524,7 @@
     <img src="logo/LOGO_header.png" alt="SANSIT">
     <i id="logoPulse"></i>
     <a class="game-door" href="gra/" aria-label="Ukryta gra Sansita" title="psst… zagraj"></a>
-    <span class="game-tag" data-i18n="gameTag" aria-hidden="true">game</span>
+    <a class="game-tag" href="gra/" data-i18n="gameTag">Play with Sansit</a>
     <span class="logo-tm">™</span>
   </span>
   <div class="right">
@@ -555,9 +562,10 @@
   </div>
 </div>
 
-<!-- zaczepka: darmowa kolorowanka → smooth-scroll do ankiety (#survey) -->
+<!-- zaczepka: darmowa kolorowanka. GRUDZIEŃ 2026: prowadzi na /swieta/ (świąteczna kolorowanka);
+     po świętach wrócić na href="#survey" i stare teksty freeGift -->
 <div class="free-teaser">
-  <a href="#survey" data-i18n="freeGift">Free printable coloring page</a>
+  <a href="swieta/" id="freeTeaser" data-i18n="freeGift">Free Christmas coloring page</a>
 </div>
 
 <!-- ————— KSIĄŻKA — „co dostajesz": pokazujemy format (kolor|kontur) zamiast opisywać ————— -->
@@ -855,10 +863,10 @@ addEventListener('mousemove', e => {
 const I18N = {
   en: {
     playGame:'Play with Sansit', navAbout:'About', cta:'Get the book', ctaGhost:'Meet Sansit', song:'Sansit Song',
-    freeGift:'Free printable coloring page', gameTag:'play', footPrivacy:'Privacy',
+    freeGift:'Free Christmas coloring page', gameTag:'Play with Sansit', footPrivacy:'Privacy',
     heroH1:'Meet Sansit. Feelings have colors!',
     heroP:'An illustrated book to read and color. A little visitor from far away is just learning what emotions are, exactly like your child.',
-    bkBy:'Created with child psychologist Sandra Sitek', bkCta:'Get it on Amazon · $9.99', bkNote:'',
+    bkBy:'Created with the help of a child psychologist', bkCta:'Get it on Amazon · $9.99', bkNote:'',
     bkH:'Sansit: Joy',
     bkP:'Every scene tells a piece of the story and invites your child to color it in. Your child lives the emotion together with Sansit.',
     inH:'Look inside',
@@ -882,10 +890,10 @@ const I18N = {
   },
   pl: {
     playGame:'Zagraj z Sansitem', navAbout:'O Sansicie', cta:'Kup książkę', ctaGhost:'Poznaj Sansita', song:'Piosenka Sansita',
-    freeGift:'Darmowa kolorowanka do druku', gameTag:'graj', footPrivacy:'Prywatność',
+    freeGift:'Darmowa świąteczna kolorowanka', gameTag:'Zagraj z Sansitem', footPrivacy:'Prywatność',
     heroH1:'Poznaj Sansita. Emocje mają kolory!',
-    heroP:'Ilustrowana książka do czytania i kolorowania. Mały przybysz z daleka dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko.',
-    bkBy:'Napisana z psycholożką dziecięcą Sandrą Sitek', bkCta:'Kup na Amazon.pl · 42 zł',
+    heroP:'Ilustrowana książka do czytania i kolorowania. Mały przyjaciel z daleka dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko.',
+    bkBy:'Stworzona przy udziale psycholożki dziecięcej', bkCta:'Kup na Amazon.pl · 42 zł',
     bkNote: new Date() < new Date('2026-12-19T00:00:00+01:00') ? 'Zamów do 18 grudnia, a książka dotrze przed Świętami.' : '',
     bkH:'Sansit: Radość',
     bkP:'Każda scena opowiada kawałek historii i od razu zaprasza do kolorowania. Dziecko przeżywa emocję razem z Sansitem.',
@@ -899,7 +907,7 @@ const I18N = {
     ab1P:'Radość, złość, smutek, strach. Małe dziecko przeżywa je z ogromną siłą, często zanim znajdzie na nie słowa. A my, dorośli, nie zawsze wiemy, jak mu pomóc je zrozumieć.',
     ab1L:'Sansit powstał właśnie po to.',
     ab2H:'Poznaj Sansita.',
-    ab2P1:'Sansit to mały przybysz z bardzo daleka, który dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko. Kiedy coś czuje, jego czułki i kamień emocji zmieniają kolor. <span class="joy-accent">Radość świeci jak słońce.</span> Każda emocja ma swoją barwę.',
+    ab2P1:'Sansit to mały przyjaciel z bardzo daleka, który dopiero uczy się, czym są emocje, zupełnie jak Twoje dziecko. Kiedy coś czuje, jego czułki i kamień emocji zmieniają kolor. <span class="joy-accent">Radość świeci jak słońce.</span> Każda emocja ma swoją barwę.',
     ab2P2:'Dzięki temu dziecko <strong>widzi</strong> emocję, zanim ktokolwiek ją nazwie. Tak dzieci uczą się najlepiej: przez kolor, zabawę i wspólną historię.',
     ab2C:'Sansit nie poucza. Sansit czuje razem z dzieckiem.',
     ab3H:'Radość to dopiero początek.',
@@ -1129,7 +1137,11 @@ function setLang(l) {
   try { localStorage.setItem('sansit_lang', l); } catch(e) {}
   const gd = document.querySelector('.game-door');
   if (gd) gd.href = 'gra/?lang=' + l;
+  const gt = document.querySelector('.game-tag');
+  if (gt) gt.href = 'gra/?lang=' + l;
   document.querySelectorAll('.play-row a').forEach(a => { a.href = 'gra/?lang=' + l; });
+  const ft = document.getElementById('freeTeaser');
+  if (ft) ft.href = 'swieta/?lang=' + l;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const t = I18N[l][el.dataset.i18n];
     if (t !== undefined) el.innerHTML = t;
